@@ -22,6 +22,12 @@
   // Default card layouts saved separately for landscape and portrait
   var OPAD_DEFAULT_LAYOUTS = {
     landscape: {
+      main: [
+        { id: 'clock', size: 'md' },
+        { id: 'weather', size: 'md' },
+        { id: 'wifi', size: 'sm' },
+        { id: 'transit', size: 'lg' }
+      ],
       commute: [
         { id: 'weather', size: 'lg' },
         { id: 'air', size: 'sm' },
@@ -55,6 +61,12 @@
       ]
     },
     portrait: {
+      main: [
+        { id: 'clock', size: 'full' },
+        { id: 'weather', size: 'full' },
+        { id: 'transit', size: 'full' },
+        { id: 'wifi', size: 'full' }
+      ],
       commute: [
         { id: 'weather', size: 'full' },
         { id: 'transit', size: 'full' },
@@ -283,7 +295,7 @@
   ];
 
   var OPAD_DEFAULT_STATE = {
-    page: 'commute',
+    page: 'main',
     nightMode: false,
     perfMode: false,
     dimLevel: 0, // 0..65

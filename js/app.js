@@ -1166,14 +1166,14 @@
   function refreshRailData(notify) {
     window.OPAD_LIVE.fetchSWRStatus().then(function (st) {
       swrStatus = st;
-      if (state.page === 'commute') renderBoard();
+      if (state.page === 'commute' || state.page === 'main') renderBoard();
       if (notify) showToast('SWR 狀態已更新：' + st.status);
     }).catch(function () {});
 
     if (state.railApiKey) {
       window.OPAD_LIVE.fetchSurbitonToWaterloo(state.railApiKey).then(function (board) {
         surWaterlooData = board;
-        if (state.page === 'commute') renderBoard();
+        if (state.page === 'commute' || state.page === 'main') renderBoard();
         if (notify) showToast('已更新 Surbiton → Waterloo 實時班次');
       }).catch(function () {
         surWaterlooData = { source: 'demo', updatedAt: '', services: [] };
@@ -1181,7 +1181,7 @@
       });
     } else {
       surWaterlooData = { source: 'demo', updatedAt: '', services: [] };
-      if (state.page === 'commute') renderBoard();
+      if (state.page === 'commute' || state.page === 'main') renderBoard();
     }
   }
 
@@ -1190,7 +1190,7 @@
     window.OPAD_LIVE.fetchWeather(loc.lat, loc.lon).then(function (w) {
       weatherData = w;
       renderTicker();
-      if (state.page === 'commute') renderBoard();
+      if (state.page === 'commute' || state.page === 'main') renderBoard();
     }).catch(function () {
       weatherData = clone(D.FALLBACK_WEATHER);
       renderTicker();

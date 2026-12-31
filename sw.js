@@ -1,14 +1,14 @@
 /* iPad 家庭看板 Service Worker — Lightweight offline cache for legacy iPads */
-var CACHE_NAME = 'ipad-v3';
+var CACHE_NAME = 'ipad-v4';
 var ASSETS = [
   './',
   './index.html',
   './css/styles.css?v=3',
-  './js/data.js?v=3',
+  './js/data.js?v=4',
   './js/qr.js',
   './js/audio.js',
   './js/live.js?v=3',
-  './js/app.js?v=3',
+  './js/app.js?v=4',
   './manifest.json',
   './assets/icon.svg',
   './assets/thames_surbiton.jpg',
