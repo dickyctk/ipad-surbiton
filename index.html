@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>iPad 家庭看板 — Surbiton, London</title>
+  <meta name="description" content="專為舊款 iPad (iPadOS 15+) 設計的輕量家庭看板：Surbiton, London 天氣、火車時間表、空氣質素、泰晤士河潮汐、家庭告示板、時鐘、相框、放鬆聲音、訪客 Wi-Fi 與家居控制。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="iPad">
+  <meta name="theme-color" content="#1d5b54">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./css/styles.css?v=3">
+</head>
+<body>
+  <!-- Night / Auto Dimmer Overlay -->
+  <div id="dimmer-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar" role="banner">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">iP</div>
+      <div class="brand-text">
+        <h1 class="brand-title">iPad</h1>
+        <button id="location-btn" class="location-btn" type="button" title="切換或定位目前 iPad 位置">
+          <span>📍</span>
+          <span id="location-label">Surbiton, London</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="page-nav" aria-label="看板頁面">
+      <button class="page-tab active" data-page="commute" type="button">出門看板</button>
+      <button class="page-tab" data-page="family" type="button">家庭告示</button>
+      <button class="page-tab" data-page="life" type="button">生活氣息</button>
+      <button class="page-tab" data-page="home" type="button">家居控制</button>
+      <button class="page-tab" data-page="markets" type="button">投資市場</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <span id="mini-clock" class="mini-clock" aria-label="目前時間">--:--</span>
+      <button id="btn-edit" class="icon-btn" type="button" title="排版模式（拖動及調整卡片大小）" aria-label="排版模式">⊞</button>
+      <button id="btn-night" class="icon-btn" type="button" title="切換夜間模式" aria-label="夜間模式">🌙</button>
+      <button id="btn-settings" class="icon-btn" type="button" title="系統設定" aria-label="系統設定">⚙</button>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Area -->
+  <main class="main-container" role="main">
+    <div id="edit-banner" class="edit-banner">
+      <div>
+        <strong>排版模式</strong> —
+        <span id="orientation-label">橫向版面</span>：
+        拖動卡片或用箭頭調整次序，點擊「小／中／大／全寬」改變大小，會自動分開儲存橫向與直向版面。
+      </div>
+      <div class="edit-banner-actions">
+        <button id="btn-reset-layout" class="btn btn-sm" type="button">重設此頁版面</button>
+        <button id="btn-done-edit" class="btn btn-sm btn-primary" type="button">完成排版</button>
+      </div>
+    </div>
+
+    <section id="board-grid" class="board-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Bottom Scrolling Ticker -->
+  <footer id="ticker-bar" class="ticker-bar" role="contentinfo" aria-label="新聞及報價滾動資訊">
+    <div class="ticker-label">即時快訊</div>
+    <div id="ticker-track" class="ticker-track"></div>
+  </footer>
+
+  <!-- Modal / Focus Mode Overlay -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="modal-panel" class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">設定</h2>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (Classic non-module scripts for maximum iPadOS 15 Safari reliability) -->
+  <script src="./js/data.js?v=3"></script>
+  <script src="./js/qr.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/live.js?v=3"></script>
+  <script src="./js/app.js?v=3"></script>
+</body>
+</html>
