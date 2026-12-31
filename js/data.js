@@ -303,6 +303,7 @@
     autoDimStart: '22:00',
     autoDimEnd: '07:00',
     showTicker: true,
+    keepAwake: true,
     haUrl: '',
     haToken: '',
     railApiKey: '',

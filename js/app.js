@@ -874,6 +874,8 @@
       '<label class="switch"><input id="set-night" type="checkbox"' + (state.nightMode ? ' checked' : '') + '><span class="slider-toggle"></span></label></div>' +
       '<div class="setting-row"><div><strong>底部滾動資訊欄</strong><div class="row-sub">顯示新聞與報價跑馬燈</div></div>' +
       '<label class="switch"><input id="set-ticker" type="checkbox"' + (state.showTicker ? ' checked' : '') + '><span class="slider-toggle"></span></label></div>' +
+      '<div class="setting-row"><div><strong>螢幕常亮（防止休眠）</strong><div class="row-sub">使用 Wake Lock API（iPadOS 16.4+）；舊機請同時將 iPad「自動鎖定」設為「永不」</div></div>' +
+      '<label class="switch"><input id="set-awake" type="checkbox"' + (state.keepAwake !== false ? ' checked' : '') + '><span class="slider-toggle"></span></label></div>' +
       '</div>' +
       '<div class="setting-group">' +
       '<div class="setting-row"><div><strong>螢幕調暗程度</strong></div><span id="dim-val">' + state.dimLevel + '%</span></div>' +
@@ -904,6 +906,10 @@
     });
     document.getElementById('set-ticker').addEventListener('change', function (e) {
       state.showTicker = e.target.checked; saveState(); applyThemeAndPrefs();
+    });
+    document.getElementById('set-awake').addEventListener('change', function (e) {
+      state.keepAwake = e.target.checked; saveState(); syncWakeLock();
+      showToast(state.keepAwake ? '已開啟螢幕常亮' : '已關閉螢幕常亮');
     });
     document.getElementById('set-dim').addEventListener('input', function (e) {
       state.dimLevel = parseInt(e.target.value, 10);
@@ -1211,12 +1217,36 @@
     renderBoard();
   });
 
+  // Screen Wake Lock (prevents screen sleep on iPadOS 16.4+ Safari / PWA)
+  var wakeLockSentinel = null;
+  function syncWakeLock() {
+    if (!('wakeLock' in navigator) || !navigator.wakeLock || !navigator.wakeLock.request) return;
+    if (state.keepAwake === false) {
+      if (wakeLockSentinel) {
+        wakeLockSentinel.release().catch(function () {});
+        wakeLockSentinel = null;
+      }
+      return;
+    }
+    if (document.visibilityState !== 'visible' || wakeLockSentinel) return;
+    navigator.wakeLock.request('screen').then(function (sentinel) {
+      wakeLockSentinel = sentinel;
+      sentinel.addEventListener('release', function () {
+        if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
+      });
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', syncWakeLock);
+  document.addEventListener('touchstart', syncWakeLock, { passive: true });
+  document.addEventListener('click', syncWakeLock, { passive: true });
+
   // Init
   applyThemeAndPrefs();
   renderBoard();
   renderTicker();
   updateClocks();
   refreshLiveData();
+  syncWakeLock();
 
   setInterval(updateClocks, 15000);
   setInterval(refreshRailData, 120000); // every 2 minutes
